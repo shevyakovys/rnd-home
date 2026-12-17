@@ -1,3 +1,5 @@
+const siteBase = new URL(document.currentScript.src).pathname.replace(/\/assets\/site\.js$/, '');
+const deployment = window.DONDOM_CONFIG || {};
 document.documentElement.classList.add('js');
 
 const nav = document.querySelector('.main-nav');
@@ -38,7 +40,7 @@ if (heroImage) {
   function showSlide(index) {
     current = (index + slides.length) % slides.length;
     const [src, caption, alt] = slides[current];
-    heroImage.src = src;
+    heroImage.src = siteBase + src;
     heroImage.alt = alt;
     document.querySelector('#hero-caption').textContent = caption;
     document.querySelector('#slide-count').textContent = String(current + 1).padStart(2, '0') + ' / 04';
@@ -87,8 +89,15 @@ if (project && document.querySelector('#lead-message')) {
   document.querySelector('#lead-message').value = 'Хочу обсудить проект «' + project + '».';
 }
 const form = document.querySelector('#lead-form');
+if (form && deployment.staticPages && !deployment.leadEndpoint) {
+  const submit = form.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  form.querySelector('.form-status').textContent = 'Отправка заявок на этой версии сайта пока не подключена.';
+}
+
 if (form) form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (deployment.staticPages && !deployment.leadEndpoint) return;
   const status = form.querySelector('.form-status');
   const submit = form.querySelector('button[type="submit"]');
   const data = new FormData(form);
@@ -102,7 +111,7 @@ if (form) form.addEventListener('submit', async event => {
   submit.disabled = true;
   status.textContent = 'Отправляем заявку…';
   try {
-    const response = await fetch('/api/lead', {
+    const response = await fetch(deployment.leadEndpoint || siteBase + '/api/lead', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

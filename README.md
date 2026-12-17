@@ -52,3 +52,15 @@ POST /api/lead принимает JSON с полями name, phone, consent: tru
 ## Визуализации
 
 Изображения в assets созданы встроенным инструментом ImageGen для архитектурных концепций. Запросы к генератору сохранены в ASSET-PROMPTS.md.
+
+## GitHub Pages
+
+Публикация запускается при каждом push в main через .github/workflows/pages.yml. В Settings → Pages → Build and deployment → Source выберите GitHub Actions.
+
+Локальная сборка для Pages:
+
+```sh
+PAGES_URL=https://shevyakovys.github.io/rnd-home/ node scripts/build-pages.mjs
+```
+
+GitHub Pages обслуживает только статические файлы. Без внешнего сервиса отправка заявок отключена и форма сообщает об этом посетителю. Для подключения задайте в Settings → Secrets and variables → Actions → Variables переменную PAGES_LEAD_ENDPOINT с HTTPS-адресом обработчика POST. Обработчик должен разрешать CORS для origin https://shevyakovys.github.io и отвечать JSON с ok: true при успешном сохранении. Проверьте согласие и размещение данных до подключения.
