@@ -1,0 +1,29 @@
+.subpage { color:var(--ink); background:var(--paper); min-height:100vh }
+.sub-wrap { width:min(1180px,calc(100% - var(--gutter)*2)); margin-inline:auto }
+.sub-breadcrumb { font-size:14px; color:var(--muted); padding:25px 0 }
+.sub-breadcrumb a,.sub-related a { text-decoration:underline; text-underline-offset:3px }
+.sub-kicker { font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent) }
+.subpage h1 { font-size:clamp(42px,6.5vw,88px); margin:14px 0 18px; letter-spacing:-.06em }
+.subpage h2 { font-size:clamp(30px,4vw,52px); margin:0 0 20px; letter-spacing:-.055em }
+.subpage p { line-height:1.65; margin-bottom:16px }
+.sub-hero img { width:100%; aspect-ratio:2.15; object-fit:cover; border-radius:5px; background:var(--soft) }
+.sub-lead { font-size:clamp(17px,2vw,22px); max-width:760px; color:var(--muted) }
+.sub-section { padding:clamp(36px,5vw,72px) 0 }
+.sub-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:48px }
+.sub-facts { background:var(--soft); padding:28px; border-radius:5px }
+.sub-facts dl { margin:0 }
+.sub-facts dl div { display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:1px solid var(--line) }
+.sub-facts dd { margin:0; font-weight:650; text-align:right }
+.sub-facts p { margin:16px 0 0; font-size:14px; color:var(--muted) }
+.sub-button { display:inline-flex; align-items:center; justify-content:center; padding:15px 23px; border-radius:4px; background:var(--accent); color:white; font-weight:650 }
+.sub-button:hover { background:var(--accent-dark) }
+.sub-guide-list { max-width:850px }
+.sub-guide-list details { border-top:1px solid var(--line); padding:20px 0 }
+.sub-guide-list summary { cursor:pointer; font-size:20px; font-weight:650 }
+.sub-guide-list h2:not(:first-child) { margin-top:26px }
+.sub-related { display:flex; flex-wrap:wrap; gap:18px }
+.subpage main { padding-bottom:30px }
+@media(max-width:720px) {
+ .sub-grid { grid-template-columns:1fr; gap:20px }
+ .sub-hero img { aspect-ratio:1.35 }
+}
