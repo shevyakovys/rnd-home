@@ -1,0 +1,9 @@
+.service-cta{background:var(--soft);padding:clamp(24px,4vw,54px);margin:0 0 50px;border-radius:5px}
+.service-cta p{max-width:700px;color:var(--muted)}
+.service-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:20px 0 30px}
+.service-links a{padding:16px;border:1px solid var(--line);background:var(--white);border-radius:4px;font-weight:650}
+.service-links a:hover{color:var(--accent)}
+.source-note{border-top:1px solid var(--line);padding-top:18px;margin-top:26px;color:var(--muted);font-size:14px}
+.source-note a{text-decoration:underline}
+.sub-section h2:not(:first-child){margin-top:28px}
+.sub-section li{padding:5px 0;line-height:1.5}

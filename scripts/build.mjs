@@ -11,7 +11,7 @@ await mkdir(dist, { recursive: true });
 const entries = await readdir(root, { withFileTypes: true });
 for (const entry of entries) {
   if ((entry.isFile() && /\.(html|css|js|ico|webmanifest|txt|xml)$/.test(entry.name)) ||
-      (entry.isDirectory() && ['assets', 'projects'].includes(entry.name))) {
+      (entry.isDirectory() && ['assets', 'portfolio', 'services'].includes(entry.name))) {
     await cp(path.join(root, entry.name), path.join(dist, entry.name), { recursive: true });
   }
 }

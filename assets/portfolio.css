@@ -1,0 +1,21 @@
+.portfolio-page { padding-bottom:clamp(48px,7vw,100px) }
+.portfolio-crumb { padding:24px 0; color:var(--muted); font-size:14px }
+.portfolio-crumb a,.portfolio-source a,.portfolio-related li a { text-decoration:underline; text-underline-offset:3px }
+.portfolio-page h1 { font-size:clamp(38px,5.5vw,82px); margin:16px 0; max-width:1050px }
+.portfolio-intro { max-width:720px; color:var(--muted); font-size:19px }
+.portfolio-layout { display:grid; grid-template-columns:1.3fr .8fr; gap:24px; margin-top:36px }
+.portfolio-panel { padding:clamp(22px,3vw,42px); border:1px solid var(--line); border-radius:5px; background:var(--white) }
+.portfolio-panel h2,.portfolio-related h2 { font-size:clamp(26px,3vw,43px); margin:0 0 20px }
+.portfolio-panel dl { margin:0 }
+.portfolio-panel dl div { display:flex; justify-content:space-between; gap:18px; padding:13px 0; border-bottom:1px solid var(--line) }
+.portfolio-panel dt,.portfolio-note,.portfolio-source,.portfolio-inquiry p { color:var(--muted) }
+.portfolio-panel dd { margin:0; font-weight:650; text-align:right }
+.portfolio-note,.portfolio-source { margin-top:18px; font-size:14px }
+.portfolio-inquiry { background:var(--soft) }
+.portfolio-inquiry h2 { margin-top:14px }
+.portfolio-inquiry .button { margin-top:22px }
+.portfolio-related { margin-top:42px }
+.portfolio-related ul { display:grid; grid-template-columns:repeat(2,1fr); gap:14px 28px; padding-left:20px; margin-bottom:24px }
+@media(max-width:760px) {
+ .portfolio-layout,.portfolio-related ul { grid-template-columns:1fr }
+}

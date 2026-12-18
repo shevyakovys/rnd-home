@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rnd-home.vercel.app/</loc></url>
-  <url><loc>https://rnd-home.vercel.app/projects/stepnoy.html</loc></url>
-  <url><loc>https://rnd-home.vercel.app/projects/yuzhny.html</loc></url>
-  <url><loc>https://rnd-home.vercel.app/projects/azov.html</loc></url>
-  <url><loc>https://rnd-home.vercel.app/guide.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/guide.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/about.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/contacts.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/conditions.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/process.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/portfolio/aksay.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/portfolio/krasny-krym-olimpiyskaya.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/portfolio/krasny-krym-yantarnaya.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/portfolio/orehovaya-prohladnyy.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/portfolio/orehovaya-vasilevskiy.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/services/build.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/services/houses.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/services/land.html</loc></url>
+  <url><loc>https://shevyakovys.github.io/rnd-home/services/mortgage.html</loc></url>
 </urlset>

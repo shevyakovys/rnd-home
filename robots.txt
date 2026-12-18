@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rnd-home.vercel.app/sitemap.xml
+Sitemap: https://shevyakovys.github.io/rnd-home/sitemap.xml

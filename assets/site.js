@@ -25,69 +25,31 @@ if (nav) {
   });
   nav.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-  window.matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
+  window.matchMedia('(min-width: 901px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
 }
 
-const slides = [
-  ['/assets/hero.jpg', 'Архитектурная концепция', 'Визуализация современного загородного дома на Дону'],
-  ['/assets/stepnoy.jpg', 'Концепция «Степной»', 'Визуализация дома Степной'],
-  ['/assets/yuzhny.jpg', 'Концепция «Южный»', 'Визуализация дома Южный'],
-  ['/assets/azov.jpg', 'Концепция «Азов»', 'Визуализация дома Азов']
-];
-const heroImage = document.querySelector('#hero-image');
-if (heroImage) {
-  let current = 0;
-  function showSlide(index) {
-    current = (index + slides.length) % slides.length;
-    const [src, caption, alt] = slides[current];
-    heroImage.src = siteBase + src;
-    heroImage.alt = alt;
-    document.querySelector('#hero-caption').textContent = caption;
-    document.querySelector('#slide-count').textContent = String(current + 1).padStart(2, '0') + ' / 04';
-  }
-  document.querySelector('#prev-slide').addEventListener('click', () => showSlide(current - 1));
-  document.querySelector('#next-slide').addEventListener('click', () => showSlide(current + 1));
-}
+const objectNames = {
+  'orehovaya-vasilevskiy': 'КП Ореховая Роща, Васильевский',
+  'aksay': 'Аксай',
+  'krasny-krym-yantarnaya': 'Красный Крым, Янтарная',
+  'orehovaya-prohladnyy': 'КП Ореховая Роща, Прохладный',
+  'krasny-krym-olimpiyskaya': 'Красный Крым, Олимпийская'
+};
+const selectedObject = new URLSearchParams(location.search).get('object');
+const project = Object.hasOwn(objectNames, selectedObject) ? objectNames[selectedObject] : '';
+const message = document.querySelector('#lead-message');
+if (project && message) message.value = 'Интересует подбор похожего дома: ' + project + '.';
 
-const filters = document.querySelectorAll('[data-filter]');
-filters.forEach(button => button.addEventListener('click', () => {
-  filters.forEach(item => {
-    item.classList.toggle('active', item === button);
-    item.setAttribute('aria-pressed', String(item === button));
-  });
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.hidden = button.dataset.filter !== 'all' && card.dataset.floor !== button.dataset.filter;
-  });
-}));
+const selection = document.querySelector('#send-selection');
+if (selection && message) selection.addEventListener('click', () => {
+  const type = document.querySelector('#selection-type').value;
+  const area = document.querySelector('#selection-area');
+  if (!area.reportValidity()) return;
+  message.value = 'Интересует: ' + type + (area.value ? ', площадь около ' + area.value + ' м²' : '') + '.';
+  location.hash = 'lead';
+  document.querySelector('#lead-name').focus({ preventScroll: true });
+});
 
-const area = document.querySelector('#area');
-const packageSelect = document.querySelector('#package');
-let estimateMessage = '';
-if (area && packageSelect) {
-  const format = new Intl.NumberFormat('ru-RU');
-  function updateEstimate() {
-    const amount = Number(area.value) * Number(packageSelect.value);
-    const label = packageSelect.options[packageSelect.selectedIndex].text;
-    document.querySelector('#area-value').textContent = area.value + ' м²';
-    document.querySelector('#estimate').textContent = format.format(amount) + ' ₽';
-    estimateMessage = 'Расчёт: ' + area.value + ' м², ' + label + ', ориентир ' + format.format(amount) + ' ₽';
-  }
-  area.addEventListener('input', updateEstimate);
-  packageSelect.addEventListener('change', updateEstimate);
-  updateEstimate();
-  document.querySelector('#send-estimate').addEventListener('click', () => {
-    document.querySelector('#lead-message').value = estimateMessage;
-    location.hash = 'lead';
-    document.querySelector('#lead-name').focus({ preventScroll: true });
-  });
-}
-
-const projectNames = { stepnoy: 'Степной', yuzhny: 'Южный', azov: 'Азов' };
-const selectedProject = new URLSearchParams(location.search).get('project');
-const project = Object.hasOwn(projectNames, selectedProject) ? projectNames[selectedProject] : '';
-if (project && document.querySelector('#lead-message')) {
-  document.querySelector('#lead-message').value = 'Хочу обсудить проект «' + project + '».';
-}
 const form = document.querySelector('#lead-form');
 if (form && deployment.staticPages && !deployment.leadEndpoint) {
   const submit = form.querySelector('button[type="submit"]');

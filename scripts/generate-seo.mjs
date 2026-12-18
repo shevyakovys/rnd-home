@@ -1,35 +1,25 @@
-import { mkdir, writeFile, rm, readFile } from 'node:fs/promises';
+import { writeFile, readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { sitePages, pageRoute } from './site-pages.mjs';
 
-const publicDir = new URL('../', import.meta.url);
-const raw = process.env.SITE_URL || 'https://rnd-home.vercel.app';
-let origin;
-if (raw) {
-  const url = new URL(raw);
-  if (!['https:', 'http:'].includes(url.protocol) || url.pathname !== '/' || url.search || url.hash || url.username || url.password) {
-    throw new Error('SITE_URL должен содержать только протокол и домен, например https://example.ru');
-  }
-  origin = url.origin;
+const root = fileURLToPath(new URL('../', import.meta.url));
+const url = new URL(process.env.SITE_URL || 'https://shevyakovys.github.io/rnd-home');
+if (!['https:', 'http:'].includes(url.protocol) || url.search || url.hash || url.username || url.password) {
+  throw new Error('SITE_URL должен содержать протокол, домен и при необходимости путь');
 }
-const routes = ['/', '/projects/stepnoy.html', '/projects/yuzhny.html', '/projects/azov.html', '/guide.html'];
-await mkdir(publicDir, { recursive: true });
-await writeFile(new URL('robots.txt', publicDir), 'User-agent: *\nAllow: /\n' + (origin ? `\nSitemap: ${origin}/sitemap.xml\n` : ''));
-if (origin) {
-  const escapeXml = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
-  const entries = routes.map(path => `  <url><loc>${escapeXml(origin + path)}</loc></url>`).join('\n');
-  // Keep canonical URLs in the generated HTML aligned with the deployment domain.
-  for (const route of routes) {
-    const file = new URL(route === '/' ? 'index.html' : route.slice(1), publicDir);
-    let html;
-    try { html = await readFile(file, 'utf8'); }
-    catch (error) { if (error.code === 'ENOENT') continue; throw error; }
-    html = html.replace(/\s*<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
-      .replace(/\s*<meta\b[^>]*property=["']og:url["'][^>]*>/gi, '');
-    const canonical = escapeXml(origin + route);
-    html = html.replace(/<\/head>/i, `<link rel="canonical" href="${canonical}"><meta property="og:url" content="${canonical}"></head>`);
-    await writeFile(file, html);
-  }
-  await writeFile(new URL('sitemap.xml', publicDir), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);
-} else {
-  await rm(new URL('sitemap.xml', publicDir), { force: true });
-  console.info('SITE_URL не задан. Для генерации sitemap.xml укажите публичный адрес сайта.');
+const base = url.origin + url.pathname.replace(/\/$/, '');
+const escape = s => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll("'", '&apos;');
+const files = await sitePages(root);
+for (const file of files) {
+  const target = new URL('../' + file, import.meta.url);
+  let html = await readFile(target, 'utf8');
+  html = html.replace(/\s*<link\b[^>]*rel=["']canonical["'][^>]*>/gi, '')
+    .replace(/\s*<meta\b[^>]*property=["']og:url["'][^>]*>/gi, '');
+  const canonical = escape(base + pageRoute(file));
+  html = html.replace(/<\/head>/i, '<link rel="canonical" href="' + canonical + '"><meta property="og:url" content="' + canonical + '"></head>');
+  await writeFile(target, html);
 }
+const routes = files.filter(file => file !== 'privacy.html').map(pageRoute);
+await writeFile(new URL('../robots.txt', import.meta.url), 'User-agent: *\nAllow: /\n\nSitemap: ' + base + '/sitemap.xml\n');
+await writeFile(new URL('../sitemap.xml', import.meta.url), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  routes.map(route => '  <url><loc>' + escape(base + route) + '</loc></url>').join('\n') + '\n</urlset>\n');
